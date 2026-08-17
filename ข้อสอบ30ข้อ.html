@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>🌱 Plant AI Quest - 30 Questions</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    min-height:100vh;
+    font-family:Tahoma, Arial, sans-serif;
+
+    background:
+        radial-gradient(circle at top,#20764b,#0b3d26 45%,#03150d);
+
+    color:white;
+}
+
+.container{
+    width:100%;
+    max-width:900px;
+    margin:auto;
+    padding:25px 15px;
+}
+
+.card{
+    background:rgba(255,255,255,0.09);
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:25px;
+    padding:30px;
+
+    box-shadow:0 20px 60px rgba(0,0,0,0.4);
+
+    backdrop-filter:blur(10px);
+}
+
+
+/* HEADER */
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.badge{
+    background:#176b43;
+    padding:9px 16px;
+    border-radius:50px;
+    font-weight:bold;
+}
+
+
+/* START */
+
+.start{
+    text-align:center;
+    padding:35px 10px;
+}
+
+.start-icon{
+    font-size:70px;
+}
+
+h1{
+    font-size:40px;
+    margin:10px 0;
+}
+
+.subtitle{
+    color:#d5eee0;
+    line-height:1.8;
+    font-size:18px;
+}
+
+.start-button,
+.restart{
+    border:none;
+    background:#6ee7a2;
+    color:#06351f;
+
+    font-size:20px;
+    font-weight:bold;
+
+    padding:17px 40px;
+
+    border-radius:16px;
+
+    cursor:pointer;
+
+    margin-top:20px;
+
+    transition:0.2s;
+}
+
+.start-button:hover,
+.restart:hover{
+    transform:scale(1.05);
+}
+
+
+/* PROGRESS */
+
+.progress-info{
+    display:flex;
+    justify-content:space-between;
+    margin-top:20px;
+    margin-bottom:8px;
+}
+
+.progress{
+    width:100%;
+    height:12px;
+
+    background:rgba(255,255,255,0.15);
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    margin-bottom:25px;
+}
+
+.progress-bar{
+    height:100%;
+
+    width:0%;
+
+    background:#6ee7a2;
+
+    transition:0.4s;
+}
+
+
+/* QUESTION */
+
+.question{
+    font-size:25px;
+    font-weight:bold;
+    line-height:1.5;
+
+    margin:25px 0;
+}
+
+
+/* ANSWERS */
+
+.answers{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+.answer{
+
+    border:2px solid transparent;
+
+    background:white;
+
+    color:#10291d;
+
+    border-radius:16px;
+
+    padding:18px;
+
+    font-size:17px;
+
+    font-weight:bold;
+
+    text-align:left;
+
+    cursor:pointer;
+
+    min-height:75px;
+
+    transition:0.2s;
+}
+
+.answer:hover{
+
+    transform:translateY(-3px);
+
+    border-color:#6ee7a2;
+}
+
+.answer.correct{
+
+    background:#54dc91;
+
+    color:#06351f;
+
+    border-color:#a9ffca;
+}
+
+.answer.wrong{
+
+    background:#ff7777;
+
+    color:#4c0808;
+
+    border-color:#ffaaaa;
+}
+
+.answer:disabled{
+    cursor:default;
+}
+
+
+/* FEEDBACK */
+
+.feedback{
+
+    display:none;
+
+    margin-top:20px;
+
+    padding:17px;
+
+    border-radius:15px;
+
+    background:rgba(255,255,255,0.1);
+
+    line-height:1.7;
+}
+
+
+/* NEXT */
+
+.next-button{
+
+    display:none;
+
+    width:100%;
+
+    margin-top:18px;
+
+    border:none;
+
+    border-radius:15px;
+
+    padding:16px;
+
+    background:#f4cb52;
+
+    color:#241c00;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+}
+
+
+/* RESULT */
+
+.result{
+
+    text-align:center;
+
+    padding:30px 5px;
+}
+
+.result-icon{
+    font-size:70px;
+}
+
+.score{
+
+    font-size:70px;
+
+    font-weight:900;
+
+    color:#6ee7a2;
+
+    margin:20px;
+}
+
+.rank{
+
+    font-size:27px;
+
+    font-weight:bold;
+
+    margin:15px;
+}
+
+
+/* MOBILE */
+
+@media(max-width:650px){
+
+    .answers{
+        grid-template-columns:1fr;
+    }
+
+    h1{
+        font-size:30px;
+    }
+
+    .question{
+        font-size:21px;
+    }
+
+    .score{
+        font-size:55px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+<div class="card" id="game">
+
+</div>
+
+</div>
+
+
+<script>
+
+
+/* =====================================================
+   คำถาม 30 ข้อ
+   คำตอบถูกกระจาย A / B / C / D
+   ===================================================== */
+
+const questions = [
+
+/* 1 */
+
+{
+question:"โครงงานนี้เกี่ยวข้องกับระบบใด?",
+
+answers:[
+"ระบบขนส่งสินค้าอัตโนมัติ",
+"ระบบดูแลและวิเคราะห์สุขภาพพืชในฟาร์มแนวตั้ง",
+"ระบบจัดการน้ำประปา",
+"ระบบควบคุมรถยนต์"
+],
+
+correct:1
+},
+
+
+/* 2 */
+
+{
+question:"CEA ย่อมาจากอะไร?",
+
+answers:[
+"Computer Environment Analysis",
+"Crop Energy Automation",
+"Controlled Equipment Agriculture",
+"Controlled Environment Agriculture"
+],
+
+correct:3
+},
+
+
+/* 3 */
+
+{
+question:"เหตุใดการสังเกตพืชด้วยสายตาแบบเดิมจึงไม่เพียงพอในฟาร์มแนวตั้ง?",
+
+answers:[
+"พืชอยู่ในอาคารหรือชั้นวางซ้อนกันสูง",
+"พืชไม่ต้องการแสง",
+"ไม่มีเซนเซอร์",
+"พืชปลูกได้เฉพาะในดิน"
+],
+
+correct:0
+},
+
+
+/* 4 */
+
+{
+question:"วัตถุประสงค์สำคัญของระบบคืออะไร?",
+
+answers:[
+"เพิ่มจำนวนชั้นวาง",
+"ลดขนาดกล้อง",
+"ตรวจจับและป้องกันปัญหาของพืชล่วงหน้า",
+"เปลี่ยนพืชทุกวัน"
+],
+
+correct:2
+},
+
+
+/* 5 */
+
+{
+question:"ระบบสามารถตรวจพบภาวะใดได้ตั้งแต่ระดับเซลล์?",
+
+answers:[
+"เฉพาะแมลงเท่านั้น",
+"โรคพืช ศัตรูพืช ขาดน้ำ หรือขาดธาตุอาหาร",
+"เฉพาะอุณหภูมิห้อง",
+"เฉพาะความสูงของต้น"
+],
+
+correct:1
+},
+
+
+/* 6 */
+
+{
+question:"การตรวจจับปัญหาล่วงหน้าช่วยลดอะไร?",
+
+answers:[
+"จำนวนเซนเซอร์",
+"พื้นที่ฟาร์ม",
+"จำนวนชั้นวาง",
+"การสูญเสียของพืชและช่วยยับยั้งการแพร่ระบาดของโรค"
+],
+
+correct:3
+},
+
+
+/* 7 */
+
+{
+question:"ข้อดีด้านการใช้ทรัพยากรของระบบคืออะไร?",
+
+answers:[
+"ใช้น้ำ ปุ๋ย และแสงตามความต้องการจริงของพืช",
+"ใช้น้ำมากขึ้นเสมอ",
+"เปิดไฟโดยไม่ปรับ",
+"เพิ่มแรงงานเดินตรวจ"
+],
+
+correct:0
+},
+
+
+/* 8 */
+
+{
+question:"ระบบช่วยลดแรงงานอย่างไร?",
+
+answers:[
+"เพิ่มจำนวนคนตรวจ",
+"ให้คนถ่ายภาพทุกใบ",
+"ลดการเดินตรวจพืชทีละชั้นด้วยการตรวจอัตโนมัติ",
+"ย้ายพืชลงจากชั้นวาง"
+],
+
+correct:2
+},
+
+
+/* 9 */
+
+{
+question:"ผลผลิตที่คาดหวังจากระบบเป็นอย่างไร?",
+
+answers:[
+"โตสวยเฉพาะบางต้น",
+"พืชโตสวยสม่ำเสมอและสามารถคาดการณ์วันเก็บเกี่ยวได้",
+"น้ำหนักไม่แน่นอน",
+"ไม่สามารถคาดการณ์การเก็บเกี่ยว"
+],
+
+correct:1
+},
+
+
+/* 10 */
+
+{
+question:"ข้อเสียสำคัญของระบบคืออะไร?",
+
+answers:[
+"ไม่ต้องใช้เทคโนโลยี",
+"ไม่มีค่าไฟ",
+"ไม่มีอุปกรณ์พัง",
+"ต้นทุนเริ่มต้นสูงมาก"
+],
+
+correct:3
+},
+
+
+/* 11 */
+
+{
+question:"เหตุใดอุปกรณ์อาจเสื่อมสภาพเร็วในฟาร์ม?",
+
+answers:[
+"ความชื้นในฟาร์มทำให้เซนเซอร์เสื่อมสภาพเร็ว",
+"เพราะไม่มีไฟฟ้า",
+"เพราะพืชโตช้า",
+"เพราะอุณหภูมิต่ำเสมอ"
+],
+
+correct:0
+},
+
+
+/* 12 */
+
+{
+question:"ทรงพุ่มพืชที่แน่นเกินไปอาจก่อปัญหาอะไร?",
+
+answers:[
+"ทำให้เซนเซอร์มีไฟมากขึ้น",
+"ทำให้ Cloud หาย",
+"ทำให้ปั๊มทำงานเร็วขึ้น",
+"อาจบังมุมกล้องด้านล่าง"
+],
+
+correct:3
+},
+
+
+/* 13 */
+
+{
+question:"ระบบต้องพึ่งพาผู้เชี่ยวชาญด้านใดบ้าง?",
+
+answers:[
+"เฉพาะนักบัญชี",
+"นักวิชาการเกษตรและทีม IT",
+"เฉพาะช่างไฟ",
+"เฉพาะนักการตลาด"
+],
+
+correct:1
+},
+
+
+/* 14 */
+
+{
+question:"ระบบช่วยลดความเสี่ยงพืชตายยกแผงอย่างไร?",
+
+answers:[
+"ทำให้โรคแพร่เร็วขึ้น",
+"หยุดการบันทึกข้อมูล",
+"แจ้งเตือนและตัดวงจรโรคหรือแมลงได้ทันท่วงที",
+"ลดการควบคุมแสง"
+],
+
+correct:2
+},
+
+
+/* 15 */
+
+{
+question:"ระบบช่วยสร้างสูตรการปลูกเฉพาะตัวได้อย่างไร?",
+
+answers:[
+"บันทึกข้อมูลการเติบโตแล้วนำไปพัฒนาสูตรแสงและสูตรปุ๋ย",
+"เปลี่ยนพันธุ์พืชทุกวัน",
+"ไม่เก็บข้อมูล",
+"ใช้สูตรเดียวตลอด"
+],
+
+correct:0
+},
+
+
+/* 16 */
+
+{
+question:"ขั้นตอนแรกของวงจรการทำงานคืออะไร?",
+
+answers:[
+"AI ประมวลผล (Processing)",
+"ประเมินและตัดสินใจ (Decision)",
+"ปรับให้อัตโนมัติ (Action)",
+"วัดและถ่ายภาพ (Sensing)"
+],
+
+correct:3
+},
+
+
+/* 17 */
+
+{
+question:"ในขั้น Sensing ใช้อุปกรณ์ใดร่วมกัน?",
+
+answers:[
+"เฉพาะปั๊มน้ำ",
+"เซนเซอร์ IoT และกล้องสเปกตรัม",
+"เฉพาะ HVAC",
+"เฉพาะ Cloud"
+],
+
+correct:1
+},
+
+
+/* 18 */
+
+{
+question:"ขั้น Processing มีหน้าที่อะไร?",
+
+answers:[
+"นำภาพและค่าต่าง ๆ ไปวิเคราะห์หาความผิดปกติ",
+"ปล่อยปุ๋ยทันทีโดยไม่วิเคราะห์",
+"เลื่อนกล้อง",
+"ปิดระบบทั้งหมด"
+],
+
+correct:0
+},
+
+
+/* 19 */
+
+{
+question:"ขั้น Decision ทำอะไร?",
+
+answers:[
+"ถ่ายภาพอย่างเดียว",
+"วัดเฉพาะ CO2",
+"เปรียบเทียบกับค่ามาตรฐานและแจ้งเตือนเมื่อพบปัญหา",
+"เพิ่มความสูงชั้นวาง"
+],
+
+correct:2
+},
+
+
+/* 20 */
+
+{
+question:"ขั้น Action สามารถสั่งการอะไรได้?",
+
+answers:[
+"เปลี่ยนชื่อพืช",
+"ลบข้อมูล",
+"ปิด Cloud ถาวร",
+"ปรับแสง LED ปล่อยปุ๋ย/น้ำ หรือปรับพัดลม"
+],
+
+correct:3
+},
+
+
+/* 21 */
+
+{
+question:"Temp & RH Sensor ใช้วัดอะไร?",
+
+answers:[
+"อุณหภูมิและความชื้น",
+"ค่า pH เท่านั้น",
+"CO2 เท่านั้น",
+"ออกซิเจนในน้ำเท่านั้น"
+],
+
+correct:0
+},
+
+
+/* 22 */
+
+{
+question:"CO2 Sensor ใช้ตรวจอะไร?",
+
+answers:[
+"ความชื้นใบ",
+"ความเข้มแสง",
+"ปริมาณคาร์บอนไดออกไซด์สำหรับการสังเคราะห์แสง",
+"ออกซิเจนในน้ำ"
+],
+
+correct:2
+},
+
+
+/* 23 */
+
+{
+question:"EC Sensor มีหน้าที่อะไร?",
+
+answers:[
+"วัดอุณหภูมิห้อง",
+"วัดความเข้มข้นของธาตุอาหารในน้ำ",
+"วัดความเร็วลม",
+"วัดขนาดใบ"
+],
+
+correct:1
+},
+
+
+/* 24 */
+
+{
+question:"pH Sensor มีความสำคัญอย่างไร?",
+
+answers:[
+"ตรวจแมลง",
+"วัดอุณหภูมิใบ",
+"วัดความเร็วกล้อง",
+"ตรวจความเป็นกรด-ด่างเพื่อให้รากพืชดูดซึมปุ๋ยได้ดี"
+],
+
+correct:3
+},
+
+
+/* 25 */
+
+{
+question:"DO Sensor ใช้วัดอะไร?",
+
+answers:[
+"ปริมาณออกซิเจนในน้ำ",
+"ปริมาณแสง",
+"ปริมาณ CO2 ในอากาศ",
+"ความเป็นกรด-ด่าง"
+],
+
+correct:0
+},
+
+
+/* 26 */
+
+{
+question:"PAR Sensor ตรวจวัดอะไร?",
+
+answers:[
+"ค่า pH",
+"ความชื้นในดิน",
+"ปริมาณความเข้มแสงที่พืชนำไปใช้จริง",
+"อุณหภูมิราก"
+],
+
+correct:2
+},
+
+
+/* 27 */
+
+{
+question:"Multispectral Camera ใช้ตรวจอะไร?",
+
+answers:[
+"ความเร็วลม",
+"การสังเคราะห์แสงและคลอโรฟิลล์เพื่อจับอาการป่วยล่วงหน้า",
+"ค่า pH น้ำ",
+"ระดับเสียง"
+],
+
+correct:1
+},
+
+
+/* 28 */
+
+{
+question:"Thermal Camera มีประโยชน์อย่างไร?",
+
+answers:[
+"วัดธาตุอาหารในน้ำ",
+"ปรับ pH โดยตรง",
+"นับชั้นวาง",
+"วัดอุณหภูมิใบพืชเพื่อดูอัตราการคายน้ำและภาวะขาดน้ำ"
+],
+
+correct:3
+},
+
+
+/* 29 */
+
+{
+question:"RGB Camera ความละเอียดสูงใช้ทำอะไร?",
+
+answers:[
+"ถ่ายภาพทั่วไปเพื่อสแกนขนาดลำต้น ทรงใบ และแมลงศัตรูพืช",
+"วัด CO2",
+"วัด pH",
+"วัดออกซิเจนในน้ำ"
+],
+
+correct:0
+},
+
+
+/* 30 */
+
+{
+question:"IoT Gateway ทำหน้าที่อะไร?",
+
+answers:[
+"ปรับสีใบพืช",
+"วัด pH โดยตรง",
+"รวบรวมข้อมูลไร้สายจากทุกชั้นปลูกส่งขึ้นระบบ Cloud/Dashboard",
+"ปล่อยปุ๋ยโดยตรง"
+],
+
+correct:2
+}
+
+];
+
+
+/* =====================================================
+   GAME VARIABLES
+   ===================================================== */
+
+let currentQuestion = 0;
+
+let score = 0;
+
+let answered = false;
+
+
+/* =====================================================
+   START GAME
+   ===================================================== */
+
+function startGame(){
+
+    currentQuestion = 0;
+
+    score = 0;
+
+    showQuestion();
+
+}
+
+
+/* =====================================================
+   SHOW QUESTION
+   ===================================================== */
+
+function showQuestion(){
+
+    answered = false;
+
+    const q = questions[currentQuestion];
+
+    const game = document.getElementById("game");
+
+    const progress =
+        (currentQuestion / questions.length) * 100;
+
+
+    game.innerHTML = `
+
+        <div class="header">
+
+            <span class="badge">
+                🌱 PLANT AI QUEST
+            </span>
+
+            <span class="badge" id="score">
+                ⭐ คะแนน: ${score}
+            </span>
+
+        </div>
+
+
+        <div class="progress-info">
+
+            <span>
+                ข้อ ${currentQuestion + 1}
+                / ${questions.length}
+            </span>
+
+            <span>
+                ${score} คะแนน
+            </span>
+
+        </div>
+
+
+        <div class="progress">
+
+            <div
+                class="progress-bar"
+                style="width:${progress}%">
+
+            </div>
+
+        </div>
+
+
+        <div class="question">
+
+            ❓ ${q.question}
+
+        </div>
+
+
+        <div class="answers">
+
+            ${q.answers.map((answer,index)=>`
+
+                <button
+                    class="answer"
+                    onclick="checkAnswer(${index})">
+
+                    ${String.fromCharCode(65 + index)}.
+                    ${answer}
+
+                </button>
+
+            `).join("")}
+
+        </div>
+
+
+        <div
+            id="feedback"
+            class="feedback">
+        </div>
+
+
+        <button
+            id="next"
+            class="next-button"
+            onclick="nextQuestion()">
+
+            ${
+                currentQuestion === questions.length - 1
+                ? "🏆 ดูผลคะแนน"
+                : "➡️ ข้อต่อไป"
+            }
+
+        </button>
+
+    `;
+
+}
+
+
+/* =====================================================
+   CHECK ANSWER
+   ===================================================== */
+
+function checkAnswer(selected){
+
+    if(answered) return;
+
+    answered = true;
+
+    const q = questions[currentQuestion];
+
+    const buttons =
+        document.querySelectorAll(".answer");
+
+
+    buttons.forEach(button => {
+
+        button.disabled = true;
+
+    });
+
+
+    /*
+       แสดงคำตอบที่ถูก
+    */
+
+    buttons[q.correct]
+        .classList
+        .add("correct");
+
+
+    const feedback =
+        document.getElementById("feedback");
+
+
+    if(selected === q.correct){
+
+        score += 10;
+
+
+        feedback.innerHTML = `
+
+            ✅ <strong>ถูกต้อง!</strong>
+
+            <br>
+
+            🎉 ได้รับ
+            <strong>+10 คะแนน</strong>
+
+        `;
+
+    }
+
+    else{
+
+        buttons[selected]
+            .classList
+            .add("wrong");
+
+
+        feedback.innerHTML = `
+
+            ❌ <strong>คำตอบยังไม่ถูก</strong>
+
+            <br>
+
+            💡 คำตอบที่ถูกคือ:
+
+            <strong>
+                ${q.answers[q.correct]}
+            </strong>
+
+        `;
+
+    }
+
+
+    feedback.style.display = "block";
+
+
+    document.getElementById("score")
+        .innerText =
+        `⭐ คะแนน: ${score}`;
+
+
+    document.getElementById("next")
+        .style.display = "block";
+
+}
+
+
+/* =====================================================
+   NEXT QUESTION
+   ===================================================== */
+
+function nextQuestion(){
+
+    if(currentQuestion < questions.length - 1){
+
+        currentQuestion++;
+
+        showQuestion();
+
+    }
+
+    else{
+
+        showResult();
+
+    }
+
+}
+
+
+/* =====================================================
+   RESULT
+   ===================================================== */
+
+function showResult(){
+
+    const percent =
+        Math.round(
+            (score / 300) * 100
+        );
+
+
+    let rank;
+
+
+    if(percent >= 90){
+
+        rank =
+            "🏆 PLANT AI MASTER";
+
+    }
+
+    else if(percent >= 70){
+
+        rank =
+            "🌿 PLANT GUARDIAN";
+
+    }
+
+    else if(percent >= 50){
+
+        rank =
+            "🌱 PLANT EXPLORER";
+
+    }
+
+    else{
+
+        rank =
+            "🔬 BEGINNER";
+
+    }
+
+
+    document.getElementById("game")
+        .innerHTML = `
+
+        <div class="result">
+
+            <div class="result-icon">
+                🎉
+            </div>
+
+
+            <h1>
+                จบภารกิจ!
+            </h1>
+
+
+            <p class="subtitle">
+
+                คุณตอบคำถามครบทั้ง 30 ข้อแล้ว
+
+            </p>
+
+
+            <div class="score">
+
+                ${score}
+
+                <small>
+                    / 300
+                </small>
+
+            </div>
+
+
+            <div class="rank">
+
+                ${rank}
+
+            </div>
+
+
+            <p>
+
+                คุณทำได้
+                <strong>
+                    ${percent}%
+                </strong>
+
+            </p>
+
+
+            <button
+                class="restart"
+                onclick="startGame()">
+
+                🔄 เล่นอีกครั้ง
+
+            </button>
+
+        </div>
+
+    `;
+
+}
+
+
+/* =====================================================
+   HOME SCREEN
+   ===================================================== */
+
+document.getElementById("game")
+.innerHTML = `
+
+    <div class="start">
+
+        <div class="start-icon">
+            🌱
+        </div>
+
+
+        <h1>
+            PLANT AI QUEST
+        </h1>
+
+
+        <p class="subtitle">
+
+            🎮 ภารกิจนักวิเคราะห์สุขภาพพืช
+
+            <br>
+
+            ระบบดูแลและวิเคราะห์สุขภาพพืช
+            ในฟาร์มแนวตั้ง
+
+            <br><br>
+
+            🤖 AI &nbsp; 📷 กล้องสเปกตรัม
+            &nbsp; 💧 Sensors
+            &nbsp; 🌱 Plant Health
+
+        </p>
+
+
+        <p>
+
+            🎯 30 ข้อ
+
+            &nbsp; | &nbsp;
+
+            ⭐ ข้อละ 10 คะแนน
+
+            &nbsp; | &nbsp;
+
+            🏆 รวม 300 คะแนน
+
+        </p>
+
+
+        <button
+            class="start-button"
+            onclick="startGame()">
+
+            🚀 เริ่มเกม
+
+        </button>
+
+    </div>
+
+`;
+
+</script>
+
+</body>
+</html>
